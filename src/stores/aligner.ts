@@ -22,6 +22,9 @@ import type {
 } from '@/types/api'
 import { clampUs, isTerminalJobStatus } from '@/utils/time'
 
+const PREVIEW_CONTEXT_US = 2_000_000
+const MAX_PREVIEW_DURATION_US = 30_000_000
+
 export const useAlignerStore = defineStore('aligner', () => {
   // --- Media ---
   const videoMedia = ref<MediaInfo | null>(null)
@@ -508,7 +511,22 @@ export const useAlignerStore = defineStore('aligner', () => {
     checkpoint?: PreviewCheckpoint
     startUs?: number | null
   }) {
-    if (!currentMix.value || !canPreviewOrExport.value) return
+    const insert = insertionInterval.value
+    if (!currentMix.value || !canPreviewOrExport.value || !insert || !videoMedia.value) return
+
+    let startUs = options.startUs
+    let durationUs = previewDurationUs.value
+    if (startUs == null) {
+      const mixedUs = Math.min(durationUs, insert.durationUs)
+      if (options.checkpoint === 'late') {
+        const endUs = Math.min(videoMedia.value.durationUs, insert.endUs + PREVIEW_CONTEXT_US)
+        startUs = Math.max(insert.endUs - mixedUs, endUs - MAX_PREVIEW_DURATION_US)
+        durationUs = endUs - startUs
+      } else {
+        startUs = Math.max(0, insert.startUs - PREVIEW_CONTEXT_US)
+        durationUs = Math.min(MAX_PREVIEW_DURATION_US, insert.startUs - startUs + mixedUs)
+      }
+    }
 
     if (previewAbort) {
       previewAbort.abort()
@@ -524,8 +542,8 @@ export const useAlignerStore = defineStore('aligner', () => {
         {
           mix: currentMix.value,
           checkpoint: options.checkpoint ?? 'early',
-          startUs: options.startUs ?? null,
-          durationUs: previewDurationUs.value,
+          startUs,
+          durationUs,
         },
         controller.signal,
       )

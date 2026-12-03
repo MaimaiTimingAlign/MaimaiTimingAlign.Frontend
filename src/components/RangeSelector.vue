@@ -113,21 +113,16 @@ function resetFull() {
   <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <Scissors
-          class="h-3.5 w-3.5"
-          :class="accent === 'cyan' ? 'text-cyan-600' : 'text-emerald-600'"
-        />
+        <Scissors class="h-3.5 w-3.5" :class="accent === 'cyan' ? 'text-cyan-600' : 'text-emerald-600'" />
         <span class="text-xs font-semibold text-slate-900">{{ label }}</span>
       </div>
       <div class="flex items-center gap-2">
         <span class="tabular-nums text-[11px] text-slate-500">
           选区时长 {{ formatUs(effectiveEnd - effectiveStart) }}
         </span>
-        <button
-          type="button"
+        <button type="button"
           class="inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700 transition hover:bg-slate-100"
-          @click="resetFull"
-        >
+          @click="resetFull">
           <RotateCcw class="h-3 w-3" />
           整段
         </button>
@@ -139,32 +134,16 @@ function resetFull() {
     <!-- Visual range bar + dual range inputs -->
     <div class="relative mt-3 h-7 flex items-center">
       <div class="relative h-2 w-full rounded-full bg-slate-200 overflow-hidden">
-        <div
-          class="absolute top-0 bottom-0 rounded-full transition-all duration-75"
+        <div class="absolute top-0 bottom-0 rounded-full transition-all duration-75"
           :class="accent === 'cyan' ? 'bg-cyan-500/80' : 'bg-emerald-500/80'"
-          :style="{ left: `${leftPercent}%`, width: `${widthPercent}%` }"
-        />
+          :style="{ left: `${leftPercent}%`, width: `${widthPercent}%` }" />
       </div>
-      <input
-        type="range"
-        :min="0"
-        :max="durationUs"
-        :step="100000"
-        :value="effectiveStart"
-        aria-label="选区起点"
+      <input type="range" :min="0" :max="durationUs" :step="100000" :value="effectiveStart" aria-label="选区起点"
         class="range-thumb pointer-events-none absolute inset-0 w-full appearance-none bg-transparent"
-        @input="onSliderStart"
-      />
-      <input
-        type="range"
-        :min="0"
-        :max="durationUs"
-        :step="100000"
-        :value="effectiveEnd"
-        aria-label="选区终点"
+        @input="onSliderStart" />
+      <input type="range" :min="0" :max="durationUs" :step="100000" :value="effectiveEnd" aria-label="选区终点"
         class="range-thumb pointer-events-none absolute inset-0 w-full appearance-none bg-transparent"
-        @input="onSliderEnd"
-      />
+        @input="onSliderEnd" />
     </div>
 
     <!-- Time inputs -->
@@ -172,49 +151,32 @@ function resetFull() {
       <div>
         <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
           <span>起点 (包含)</span>
-          <button
-            v-if="currentPlayheadUs !== null && currentPlayheadUs !== undefined"
-            type="button"
-            class="font-medium text-cyan-600 hover:text-cyan-700"
-            @click="setStartFromPlayhead"
-          >
-            设为当前点
+          <button v-if="currentPlayheadUs !== null && currentPlayheadUs !== undefined" type="button"
+            class="font-medium text-cyan-600 hover:text-cyan-700" @click="setStartFromPlayhead">
+            取当前预览的时间点
           </button>
         </div>
-        <input
-          v-model="startInput"
-          type="text"
+        <input v-model="startInput" type="text"
           class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs tabular-nums text-slate-900 focus:border-cyan-500 focus:bg-white focus:outline-none"
-          @blur="commitStartInput"
-          @keydown.enter="commitStartInput"
-        />
+          @blur="commitStartInput" @keydown.enter="commitStartInput" />
       </div>
 
       <div>
         <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
           <span>终点 (不含)</span>
-          <button
-            v-if="currentPlayheadUs !== null && currentPlayheadUs !== undefined"
-            type="button"
-            class="font-medium text-cyan-600 hover:text-cyan-700"
-            @click="setEndFromPlayhead"
-          >
-            设为当前点
+          <button v-if="currentPlayheadUs !== null && currentPlayheadUs !== undefined" type="button"
+            class="font-medium text-cyan-600 hover:text-cyan-700" @click="setEndFromPlayhead">
+            取当前预览的时间点
           </button>
         </div>
-        <input
-          v-model="endInput"
-          type="text"
+        <input v-model="endInput" type="text"
           class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs tabular-nums text-slate-900 focus:border-cyan-500 focus:bg-white focus:outline-none"
-          @blur="commitEndInput"
-          @keydown.enter="commitEndInput"
-        />
+          @blur="commitEndInput" @keydown.enter="commitEndInput" />
       </div>
     </div>
 
     <p v-if="inputError || !isValid" class="mt-1.5 text-[11px] text-rose-600">
-      {{ inputError || '选区必须满足 0 ≤ 起点 < 终点 ≤ 素材时长' }}
-    </p>
+      {{ inputError || '选区必须满足 0 ≤ 起点 < 终点 ≤ 素材时长' }} </p>
   </div>
 </template>
 

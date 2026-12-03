@@ -231,14 +231,15 @@ watch(
     <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <div class="flex items-center gap-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-600 to-emerald-600 text-white shadow-xs">
+          <div
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-600 to-emerald-600 text-white shadow-xs">
             <AudioLines class="h-4.5 w-4.5" />
           </div>
           <div>
             <h1 class="text-sm font-bold tracking-tight text-slate-900 sm:text-base">
               Maimai Timing Align
             </h1>
-            <p class="text-[11px] text-slate-500">街机手元录像与内录音源对齐工作台</p>
+            <p class="text-[11px] text-slate-500">手元录像与内录音源对齐工作台</p>
           </div>
         </div>
 
@@ -246,11 +247,8 @@ watch(
         <nav class="flex flex-wrap items-center gap-1.5 text-xs">
           <template v-for="(step, idx) in steps" :key="step.id">
             <span v-if="idx > 0" class="text-slate-300">→</span>
-            <button
-              type="button"
-              :disabled="!step.enabled"
-              class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium transition"
-              :class="[
+            <button type="button" :disabled="!step.enabled"
+              class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium transition" :class="[
                 currentStep === step.id
                   ? 'border-cyan-500 bg-cyan-50 text-cyan-800 shadow-xs'
                   : step.completed
@@ -258,9 +256,7 @@ watch(
                     : step.enabled
                       ? 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                       : 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400',
-              ]"
-              @click="goToStep(step.id)"
-            >
+              ]" @click="goToStep(step.id)">
               <Check v-if="step.completed && currentStep !== step.id" class="h-3.5 w-3.5 text-emerald-600" />
               <span v-else class="tabular-nums">{{ step.index }}.</span>
               <span>{{ step.label }}</span>
@@ -269,10 +265,8 @@ watch(
         </nav>
 
         <!-- Compact Media Summary & Replace Button (shown after Step 1) -->
-        <div
-          v-if="hasBothMedia && currentStep !== 'import'"
-          class="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 xl:flex"
-        >
+        <div v-if="hasBothMedia && currentStep !== 'import'"
+          class="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 xl:flex">
           <span class="max-w-36 truncate" :title="store.videoMedia?.name">
             录像: <strong class="font-medium text-slate-800">{{ store.videoMedia?.name }}</strong>
           </span>
@@ -280,11 +274,9 @@ watch(
           <span class="max-w-36 truncate" :title="store.sourceMedia?.name">
             音源: <strong class="font-medium text-slate-800">{{ store.sourceMedia?.name }}</strong>
           </span>
-          <button
-            type="button"
+          <button type="button"
             class="ml-1 inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
-            @click="goToStep('import')"
-          >
+            @click="goToStep('import')">
             <FolderInput class="h-3 w-3" />
             更换素材
           </button>
@@ -299,28 +291,16 @@ watch(
         <div class="text-center">
           <h2 class="text-lg font-bold text-slate-900">第一步：导入手元录像与内录音源</h2>
           <p class="mt-1 text-xs text-slate-500">
-            上传完成后将自动进入对齐工作台，导入面板会在后续步骤中自动隐藏以保持界面精简。
+            上传完成后将自动进入对齐工作台。
           </p>
         </div>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <MediaDropzone
-            kind="video"
-            :media="store.videoMedia"
-            :uploading="store.videoUploading"
-            :progress="store.videoUploadProgress"
-            :error="store.videoError"
-            @select-file="store.uploadVideoFile"
-          />
+          <MediaDropzone kind="video" :media="store.videoMedia" :uploading="store.videoUploading"
+            :progress="store.videoUploadProgress" :error="store.videoError" @select-file="store.uploadVideoFile" />
 
-          <MediaDropzone
-            kind="source"
-            :media="store.sourceMedia"
-            :uploading="store.sourceUploading"
-            :progress="store.sourceUploadProgress"
-            :error="store.sourceError"
-            @select-file="store.uploadSourceFile"
-          />
+          <MediaDropzone kind="source" :media="store.sourceMedia" :uploading="store.sourceUploading"
+            :progress="store.sourceUploadProgress" :error="store.sourceError" @select-file="store.uploadSourceFile" />
         </div>
 
         <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
@@ -329,16 +309,13 @@ watch(
               两项素材均已就绪，可以开始选区与对齐。
             </span>
             <span v-else>
-              请先导入「街机手元录像」与「同版内录视频 / 音源」。
+              请先导入「手元录像」与「音源视频 / 音源」。
             </span>
           </div>
 
-          <button
-            type="button"
-            :disabled="!hasBothMedia"
+          <button type="button" :disabled="!hasBothMedia"
             class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
-            @click="goToStep('align')"
-          >
+            @click="goToStep('align')">
             进入对齐工作台
             <ArrowRight class="h-3.5 w-3.5" />
           </button>
@@ -352,41 +329,29 @@ watch(
           <!-- Sub-flow Switcher -->
           <div class="rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs">
             <div class="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
+              <button type="button"
                 class="flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition"
-                :class="
-                  alignTab === 'range'
-                    ? 'bg-cyan-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                "
-                @click="alignTab = 'range'"
-              >
+                :class="alignTab === 'range'
+                  ? 'bg-cyan-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  " @click="alignTab = 'range'">
                 <Sparkles class="h-3.5 w-3.5" />
                 <span>2.1 选区与生成插入点</span>
               </button>
 
-              <button
-                type="button"
+              <button type="button"
                 class="flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition"
-                :class="
-                  alignTab === 'tune'
-                    ? 'bg-cyan-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                "
-                @click="alignTab = 'tune'"
-              >
+                :class="alignTab === 'tune'
+                  ? 'bg-cyan-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  " @click="alignTab = 'tune'">
                 <SlidersHorizontal class="h-3.5 w-3.5" />
                 <span>2.2 选点·调音·试听</span>
-                <span
-                  v-if="store.candidates.length > 0"
-                  class="rounded-full px-1.5 py-0.5 text-[10px] tabular-nums"
-                  :class="
-                    alignTab === 'tune'
-                      ? 'bg-white/20 text-white'
-                      : 'bg-cyan-100 text-cyan-800'
-                  "
-                >
+                <span v-if="store.candidates.length > 0" class="rounded-full px-1.5 py-0.5 text-[10px] tabular-nums"
+                  :class="alignTab === 'tune'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-cyan-100 text-cyan-800'
+                    ">
                   {{ store.candidates.length }}
                 </span>
               </button>
@@ -400,50 +365,24 @@ watch(
               <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
                 <div class="p-3">
                   <div class="mb-1.5 flex items-center justify-between text-xs text-slate-500">
-                    <span>{{ sourceHasVideo ? '内录视频预览 (用于定位裁剪起止点)' : '音源试听 (用于定位裁剪起止点)' }}</span>
+                    <span>{{ sourceHasVideo ? '音源视频预览 (用于定位裁剪起止点)' : '音源预览 (用于定位裁剪起止点)' }}</span>
                     <span class="tabular-nums text-[11px] text-slate-400">
                       当前: {{ formatUs(sourcePlayheadUs) }}
                     </span>
                   </div>
-                  <video
-                    v-if="sourceHasVideo"
-                    ref="sourceMediaEl"
-                    :src="sourceFileSrc"
-                    controls
-                    preload="metadata"
-                    class="w-full max-h-52 rounded-lg border border-slate-200 bg-black"
-                    @timeupdate="onSourceTimeUpdate"
-                    @seeked="onSourceTimeUpdate"
-                  />
-                  <audio
-                    v-else
-                    ref="sourceMediaEl"
-                    :src="sourceFileSrc"
-                    controls
-                    preload="metadata"
-                    class="h-9 w-full"
-                    @timeupdate="onSourceTimeUpdate"
-                    @seeked="onSourceTimeUpdate"
-                  />
+                  <video v-if="sourceHasVideo" ref="sourceMediaEl" :src="sourceFileSrc" controls preload="metadata"
+                    class="w-full max-h-52 rounded-lg border border-slate-200 bg-black" @timeupdate="onSourceTimeUpdate"
+                    @seeked="onSourceTimeUpdate" />
+                  <audio v-else ref="sourceMediaEl" :src="sourceFileSrc" controls preload="metadata" class="h-9 w-full"
+                    @timeupdate="onSourceTimeUpdate" @seeked="onSourceTimeUpdate" />
                 </div>
-                <MediaPrecisionBar
-                  :playhead-us="sourcePlayheadUs"
-                  :duration-us="store.sourceMedia.durationUs"
-                  :has-video="sourceHasVideo"
-                  @seek="seekSource"
-                />
+                <MediaPrecisionBar :playhead-us="sourcePlayheadUs" :duration-us="store.sourceMedia.durationUs"
+                  :has-video="sourceHasVideo" @seek="seekSource" />
               </div>
 
-              <RangeSelector
-                label="内录源匹配与叠加选区 (sourceRange)"
-                hint="同时决定参与匹配的片段与最终叠加进录像的曲目音频范围。"
-                :duration-us="store.sourceMedia.durationUs"
-                :start-us="store.sourceRangeStartUs"
-                :end-us="store.sourceRangeEndUs"
-                accent="emerald"
-                :current-playhead-us="sourcePlayheadUs"
-                @update:range="store.setSourceRange"
-              />
+              <RangeSelector label="音频源选区" hint="决定参与匹配的片段与最终叠加进录像的音频范围。" :duration-us="store.sourceMedia.durationUs"
+                :start-us="store.sourceRangeStartUs" :end-us="store.sourceRangeEndUs" accent="emerald"
+                :current-playhead-us="sourcePlayheadUs" @update:range="store.setSourceRange" />
             </div>
 
             <!-- Algorithm & Analyze Action -->
@@ -451,53 +390,37 @@ watch(
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <Sparkles class="h-4 w-4 text-cyan-600" />
-                  <h3 class="text-sm font-semibold text-slate-900">对齐算法与分析</h3>
+                  <h3 class="text-sm font-semibold text-slate-900">选择算法</h3>
                 </div>
-                <button
-                  type="button"
-                  class="text-[11px] font-medium text-cyan-700 hover:underline"
-                  @click="alignTab = 'tune'"
-                >
+                <button type="button" class="text-[11px] font-medium text-cyan-700 hover:underline"
+                  @click="alignTab = 'tune'">
                   直接进入试听/手动模式 →
                 </button>
               </div>
 
               <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <button
-                  v-for="algo in algorithms"
-                  :key="algo.value"
-                  type="button"
-                  class="rounded-lg border p-2.5 text-left transition"
-                  :class="
-                    store.algorithm === algo.value
-                      ? 'border-cyan-500 bg-cyan-50 text-slate-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900'
-                  "
-                  @click="store.setAlgorithm(algo.value)"
-                >
+                <button v-for="algo in algorithms" :key="algo.value" type="button"
+                  class="rounded-lg border p-2.5 text-left transition" :class="store.algorithm === algo.value
+                    ? 'border-cyan-500 bg-cyan-50 text-slate-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900'
+                    " @click="store.setAlgorithm(algo.value)">
                   <div class="text-xs font-semibold">{{ algo.label }}</div>
                   <div class="mt-0.5 text-[11px] opacity-80">{{ algo.desc }}</div>
                 </button>
               </div>
 
               <div class="mt-3 flex items-center gap-2">
-                <button
-                  type="button"
-                  :disabled="!store.canAnalyze"
+                <button type="button" :disabled="!store.canAnalyze"
                   class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
-                  @click="store.startAnalysis()"
-                >
+                  @click="store.startAnalysis()">
                   <Loader2 v-if="analysisRunning" class="h-4 w-4 animate-spin" />
                   <Sparkles v-else class="h-4 w-4" />
                   {{ analysisRunning ? '正在分析...' : '开始自动对齐分析' }}
                 </button>
 
-                <button
-                  v-if="analysisRunning"
-                  type="button"
+                <button v-if="analysisRunning" type="button"
                   class="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100"
-                  @click="store.cancelAnalysis()"
-                >
+                  @click="store.cancelAnalysis()">
                   <XCircle class="h-3.5 w-3.5" />
                   取消
                 </button>
@@ -518,26 +441,20 @@ watch(
                   <span class="tabular-nums font-medium">{{ store.analysisJob.progress }}%</span>
                 </div>
                 <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div
-                    class="h-full rounded-full bg-cyan-600 transition-all duration-200"
-                    :style="{ width: `${store.analysisJob.progress}%` }"
-                  />
+                  <div class="h-full rounded-full bg-cyan-600 transition-all duration-200"
+                    :style="{ width: `${store.analysisJob.progress}%` }" />
                 </div>
               </div>
 
               <!-- Analysis cancelled -->
-              <div
-                v-if="store.analysisJob?.status === 'cancelled'"
-                class="mt-3 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-600"
-              >
+              <div v-if="store.analysisJob?.status === 'cancelled'"
+                class="mt-3 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-600">
                 分析任务已取消。
               </div>
 
               <!-- Analysis error -->
-              <div
-                v-if="store.analysisError"
-                class="mt-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700"
-              >
+              <div v-if="store.analysisError"
+                class="mt-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
                 <AlertTriangle class="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" />
                 <span>{{ store.analysisError }}</span>
               </div>
@@ -547,76 +464,50 @@ watch(
           <!-- Sub-tab 2.2: Candidates, Fine-tuning, Volume Mixer & Preview -->
           <div v-show="alignTab === 'tune'" class="space-y-4">
             <!-- Quick navigation helper -->
-            <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-xs">
-              <button
-                type="button"
+            <div
+              class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-xs">
+              <button type="button"
                 class="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-cyan-700"
-                @click="alignTab = 'range'"
-              >
+                @click="alignTab = 'range'">
                 <ArrowLeft class="h-3.5 w-3.5" />
-                重新调整选区 / 重跑分析
+                重新调整选区 / 重新分析
               </button>
-              <button
-                type="button"
-                :disabled="!store.canPreviewOrExport"
+              <button type="button" :disabled="!store.canPreviewOrExport"
                 class="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
-                @click="goToStep('export')"
-              >
-                确认并去导出
+                @click="goToStep('export')">
+                确认并导出
                 <ArrowRight class="h-3.5 w-3.5" />
               </button>
             </div>
 
             <!-- Analysis Candidates -->
-            <div
-              v-if="store.analysisResult"
-              class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
-            >
+            <div v-if="store.analysisResult" class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-sm font-semibold text-slate-900">
                   候选插入位置 ({{ store.candidates.length }})
                 </h3>
-                <span class="text-[11px] text-slate-500">点击即可跳转并试听</span>
               </div>
 
-              <div
-                v-if="store.analysisResult.diagnostic"
-                class="mt-2.5 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
-              >
+              <div v-if="store.analysisResult.diagnostic"
+                class="mt-2.5 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                 <AlertTriangle class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                 <span>{{ store.analysisResult.diagnostic }}</span>
               </div>
 
-              <div
-                v-if="store.candidates.length > 0"
-                class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-              >
-                <CandidateCard
-                  v-for="(cand, idx) in store.candidates"
-                  :key="cand.id"
-                  :candidate="cand"
-                  :index="idx"
+              <div v-if="store.candidates.length > 0" class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <CandidateCard v-for="(cand, idx) in store.candidates" :key="cand.id" :candidate="cand" :index="idx"
                   :selected="!store.manualMode && store.selectedCandidateId === cand.id"
-                  :source-range="store.analysisResult.sourceRange"
-                  @select="selectCandidateAndSeek(cand.id)"
-                />
+                  :source-range="store.analysisResult.sourceRange" @select="selectCandidateAndSeek(cand.id)" />
               </div>
 
-              <div
-                v-else
-                class="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-600"
-              >
-                未找到可信候选。你可以返回「选区与生成插入点」调整范围，或直接在下方使用「手动落点模式」。
+              <div v-else class="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-600">
+                未找到可能的候选。请返回「选区与生成插入点」重新调整搜索范围，或直接在下方使用「手动模式」。
               </div>
             </div>
 
             <!-- Fine-tuning, Dual-track Mixer & Synced Preview -->
-            <MixerAndPreview
-              :playhead-us="videoPlayheadUs"
-              :is-preview-playing="isPreviewPlaying"
-              @play-preview="startPreviewPlayback"
-              @stop-preview="stopPreviewPlayback"
-            />
+            <MixerAndPreview :playhead-us="videoPlayheadUs" :is-preview-playing="isPreviewPlaying"
+              @play-preview="startPreviewPlayback" @stop-preview="stopPreviewPlayback" />
           </div>
         </div>
 
@@ -626,100 +517,60 @@ watch(
           <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
             <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs">
               <span class="font-semibold text-slate-900">录像监视器</span>
-              <span
-                v-if="isPreviewPlaying"
-                class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800"
-              >
+              <span v-if="isPreviewPlaying"
+                class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
                 混音试听同步播放中 (原视频已静音)
               </span>
               <span v-else class="text-[11px] text-slate-500">
-                {{ store.videoMedia ? '原始录像画面' : '等待导入录像' }}
+                {{ store.videoMedia ? '原始手元视频' : '等待导入录像' }}
               </span>
             </div>
 
             <div class="relative flex aspect-video items-center justify-center bg-slate-900">
-              <video
-                v-if="store.videoMedia"
-                ref="videoEl"
-                :src="videoFileSrc"
-                controls
-                preload="metadata"
-                class="h-full w-full"
-                @timeupdate="onVideoTimeUpdate"
-                @seeked="onVideoTimeUpdate"
-              />
+              <video v-if="store.videoMedia" ref="videoEl" :src="videoFileSrc" controls preload="metadata"
+                class="h-full w-full" @timeupdate="onVideoTimeUpdate" @seeked="onVideoTimeUpdate" />
               <div v-else class="px-6 text-center text-xs text-slate-400">
-                上传街机手元录像后，可在此预览画面、点击时间线跳转，并与混音试听同步播放
+                上传手元录像后，可在此预览画面、点击时间线跳转，并与混音试听同步播放
               </div>
             </div>
 
             <!-- Precision Time & Frame-by-Frame Bar -->
-            <MediaPrecisionBar
-              v-if="store.videoMedia"
-              :playhead-us="videoPlayheadUs"
-              :duration-us="store.videoMedia.durationUs"
-              :has-video="true"
-              @seek="seekVideo"
-            />
+            <MediaPrecisionBar v-if="store.videoMedia" :playhead-us="videoPlayheadUs"
+              :duration-us="store.videoMedia.durationUs" :has-video="true" @seek="seekVideo" />
 
             <!-- Hidden synced preview audio element -->
-            <audio
-              v-if="store.previewAudioUrl"
-              ref="previewAudioEl"
-              :src="store.previewAudioUrl"
-              class="hidden"
-              @ended="onPreviewEnded"
-            />
+            <audio v-if="store.previewAudioUrl" ref="previewAudioEl" :src="store.previewAudioUrl" class="hidden"
+              @ended="onPreviewEnded" />
           </div>
 
           <!-- Full Video Timeline -->
-          <TimelineBar
-            v-if="store.videoMedia"
-            :video-duration-us="store.videoMedia.durationUs"
-            :video-range="store.resolvedVideoRange"
-            :source-duration-us="store.resolvedSourceRange?.durationUs ?? null"
-            :candidates="store.candidates"
-            :selected-candidate-id="store.manualMode ? null : store.selectedCandidateId"
-            :insertion-interval="store.insertionInterval"
-            :fits-video="store.fitsVideo"
-            :playhead-us="videoPlayheadUs"
-            :preview-start-us="store.previewWindowStartUs"
-            :preview-end-us="store.previewWindowEndUs"
-            @seek="seekVideo"
-            @select-candidate="selectCandidateAndSeek"
-          />
+          <TimelineBar v-if="store.videoMedia" :video-duration-us="store.videoMedia.durationUs"
+            :video-range="store.resolvedVideoRange" :source-duration-us="store.resolvedSourceRange?.durationUs ?? null"
+            :candidates="store.candidates" :selected-candidate-id="store.manualMode ? null : store.selectedCandidateId"
+            :insertion-interval="store.insertionInterval" :fits-video="store.fitsVideo" :playhead-us="videoPlayheadUs"
+            :preview-start-us="store.previewWindowStartUs" :preview-end-us="store.previewWindowEndUs" @seek="seekVideo"
+            @select-candidate="selectCandidateAndSeek" />
 
           <!-- Video Search Range (Always under Timeline) -->
-          <RangeSelector
-            v-if="store.videoMedia"
-            label="录像搜索选区 (videoRange)"
-            hint="仅限制算法在录像哪段范围内搜索，不会裁切最终导出视频。"
-            :duration-us="store.videoMedia.durationUs"
-            :start-us="store.videoRangeStartUs"
-            :end-us="store.videoRangeEndUs"
-            accent="cyan"
-            :current-playhead-us="videoPlayheadUs"
-            @update:range="store.setVideoRange"
-          />
+          <RangeSelector v-if="store.videoMedia" label="视频搜索选区" hint="仅限制算法在录像哪段范围内搜索，不会裁切最终导出视频。"
+            :duration-us="store.videoMedia.durationUs" :start-us="store.videoRangeStartUs"
+            :end-us="store.videoRangeEndUs" accent="cyan" :current-playhead-us="videoPlayheadUs"
+            @update:range="store.setVideoRange" />
 
           <!-- Step 2 -> Step 3 Footer Action -->
-          <div
-            v-if="store.canPreviewOrExport"
-            class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs"
-          >
+          <div v-if="store.canPreviewOrExport"
+            class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs">
             <div class="text-emerald-900">
               <span class="font-semibold">已就绪：</span>
               <span class="tabular-nums">
                 插入区间 {{ formatUs(store.insertionInterval?.startUs) }} – {{ formatUs(store.insertionInterval?.endUs) }}
               </span>
             </div>
-            <button
-              type="button"
+            <button type="button"
               class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-500"
-              @click="goToStep('export')"
-            >
+              @click="goToStep('export')">
               <Download class="h-3.5 w-3.5" />
-              试听满意，前往导出成片
+              插入完成，前往导出完整视频
               <ArrowRight class="h-3.5 w-3.5" />
             </button>
           </div>
@@ -729,20 +580,16 @@ watch(
       <!-- STEP 3: Export Panel (Focused View) -->
       <section v-show="currentStep === 'export'" class="mx-auto max-w-3xl space-y-4 py-2">
         <div class="flex items-center justify-between">
-          <button
-            type="button"
+          <button type="button"
             class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:bg-slate-50"
-            @click="goToStep('align')"
-          >
+            @click="goToStep('align')">
             <ArrowLeft class="h-3.5 w-3.5" />
             返回试听微调
           </button>
 
-          <button
-            type="button"
+          <button type="button"
             class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-xs transition hover:bg-slate-50"
-            @click="goToStep('import')"
-          >
+            @click="goToStep('import')">
             <FolderInput class="h-3.5 w-3.5" />
             更换素材
           </button>

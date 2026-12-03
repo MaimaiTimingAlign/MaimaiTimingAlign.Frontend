@@ -65,22 +65,15 @@ function segWidth(seg: Interval): number {
 </script>
 
 <template>
-  <button
-    type="button"
-    class="w-full rounded-xl border p-3 text-left transition"
-    :class="
-      selected
-        ? 'border-emerald-500 bg-emerald-50/60 shadow-[0_0_0_1px_rgba(16,185,129,0.2)]'
-        : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50'
-    "
-    @click="emit('select')"
-  >
+  <button type="button" class="w-full rounded-xl border p-3 text-left transition" :class="selected
+      ? 'border-emerald-500 bg-emerald-50/60 shadow-[0_0_0_1px_rgba(16,185,129,0.2)]'
+      : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50'
+    " @click="emit('select')">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
         <span
           class="inline-flex h-5 min-w-5 items-center justify-center rounded px-1.5 text-[11px] font-bold tabular-nums"
-          :class="selected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'"
-        >
+          :class="selected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'">
           #{{ index + 1 }}
         </span>
         <div>
@@ -93,10 +86,8 @@ function segWidth(seg: Interval): number {
         </div>
       </div>
 
-      <span
-        class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
-        :class="statusMeta.cls"
-      >
+      <span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
+        :class="statusMeta.cls">
         <component :is="statusMeta.icon" class="h-3 w-3" />
         {{ statusMeta.label }}
       </span>
@@ -105,31 +96,25 @@ function segWidth(seg: Interval): number {
     <!-- Source coverage mini bar -->
     <div class="mt-2.5">
       <div class="mb-1 flex items-center justify-between text-[11px] text-slate-500">
-        <span>音源覆盖证据</span>
+        <span>音源匹配情况</span>
         <span class="tabular-nums text-slate-700">
-          {{ coveragePct }}% ({{ formatUs(candidate.matchedUs, false) }} / {{ formatUs(candidate.sourceDurationUs, false) }})
+          {{ coveragePct }}% ({{ formatUs(candidate.matchedUs, false) }} / {{ formatUs(candidate.sourceDurationUs,
+          false) }})
         </span>
       </div>
       <div class="relative h-2 w-full overflow-hidden rounded-full bg-slate-200">
-        <div
-          v-for="(seg, idx) in candidate.sourceCoverage"
-          :key="idx"
+        <div v-for="(seg, idx) in candidate.sourceCoverage" :key="idx"
           class="absolute top-0 bottom-0 rounded-full bg-emerald-500"
-          :style="{ left: `${segLeft(seg)}%`, width: `${segWidth(seg)}%` }"
-        />
+          :style="{ left: `${segLeft(seg)}%`, width: `${segWidth(seg)}%` }" />
       </div>
     </div>
 
     <!-- Diagnostics & tags -->
     <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-      <span
-        class="rounded border px-1.5 py-0.5"
-        :class="
-          candidate.tailMatched
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-            : 'border-slate-200 bg-white text-slate-500'
-        "
-      >
+      <span class="rounded border px-1.5 py-0.5" :class="candidate.tailMatched
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+          : 'border-slate-200 bg-white text-slate-500'
+        ">
         {{ candidate.tailMatched ? '曲尾有证据' : '曲尾无证据' }}
       </span>
 
@@ -137,19 +122,14 @@ function segWidth(seg: Interval): number {
         前后差: {{ formatSignedMs(candidate.earlyLateDifferenceUs) }}
       </span>
 
-      <span
-        v-for="algo in algorithmLabels"
-        :key="algo"
-        class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-slate-500"
-      >
+      <span v-for="algo in algorithmLabels" :key="algo"
+        class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-slate-500">
         {{ algo }}
       </span>
     </div>
 
-    <div
-      v-if="!candidate.fitsVideo"
-      class="mt-2 flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-700"
-    >
+    <div v-if="!candidate.fitsVideo"
+      class="mt-2 flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-700">
       <AlertTriangle class="h-3.5 w-3.5 shrink-0 text-rose-500" />
       <span>音源选区从此落点放入会超出录像末尾，请调整落点或音源选区。</span>
     </div>
