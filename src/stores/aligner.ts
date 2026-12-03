@@ -66,6 +66,7 @@ export const useAlignerStore = defineStore('aligner', () => {
   const previewLoading = ref(false)
   const previewError = ref<string | null>(null)
   const previewAudioUrl = ref<string | null>(null)
+  const previewVolume = ref(1.0)
   const previewWindowStartUs = ref<number | null>(null)
   const previewWindowEndUs = ref<number | null>(null)
   const previewDurationUs = ref(8_000_000)
@@ -618,6 +619,10 @@ export const useAlignerStore = defineStore('aligner', () => {
     }
   }
 
+  function setPreviewVolume(val: number) {
+    previewVolume.value = Math.max(0, Math.min(1, val))
+  }
+
   return {
     // State
     videoMedia,
@@ -648,6 +653,7 @@ export const useAlignerStore = defineStore('aligner', () => {
     previewLoading,
     previewError,
     previewAudioUrl,
+    previewVolume,
     previewWindowStartUs,
     previewWindowEndUs,
     previewDurationUs,
@@ -692,6 +698,7 @@ export const useAlignerStore = defineStore('aligner', () => {
     setSourceGain,
     toggleLiveMute,
     toggleSourceMute,
+    setPreviewVolume,
     requestPreview,
     startExport,
     cancelExport,

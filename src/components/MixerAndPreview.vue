@@ -326,6 +326,37 @@ function commitManualStart() {
         </div>
       </div>
 
+      <!-- Preview Volume Control -->
+      <div class="mt-3 flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+        <button
+          type="button"
+          class="flex h-6 w-6 shrink-0 items-center justify-center rounded border transition"
+          :class="
+            store.previewVolume === 0
+              ? 'border-rose-200 bg-rose-50 text-rose-600'
+              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+          "
+          :title="store.previewVolume === 0 ? '恢复试听音量' : '静音试听'"
+          @click="store.setPreviewVolume(store.previewVolume === 0 ? 1 : 0)"
+        >
+          <VolumeX v-if="store.previewVolume === 0" class="h-3.5 w-3.5" />
+          <Volume2 v-else class="h-3.5 w-3.5" />
+        </button>
+        <span class="shrink-0 text-xs font-medium text-slate-700">试听播放音量</span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          :value="store.previewVolume"
+          class="h-1.5 flex-1 cursor-pointer accent-amber-600"
+          @input="store.setPreviewVolume(Number(($event.target as HTMLInputElement).value))"
+        />
+        <span class="w-10 text-right text-xs font-medium tabular-nums text-slate-700">
+          {{ Math.round(store.previewVolume * 100) }}%
+        </span>
+      </div>
+
       <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
         <button
           type="button"
