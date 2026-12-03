@@ -76,12 +76,14 @@ export function uploadMedia(
   file: File,
   onProgress?: (percent: number) => void,
   signal?: AbortSignal,
+  operationId?: string,
 ): Promise<MediaInfo> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     const url = `/api/media?name=${encodeURIComponent(file.name)}`
     xhr.open('POST', url)
     xhr.setRequestHeader('Content-Type', 'application/octet-stream')
+    if (operationId) xhr.setRequestHeader('X-Operation-Id', operationId)
 
     if (signal) {
       if (signal.aborted) {
@@ -140,10 +142,10 @@ export function getMediaInfo(id: string): Promise<MediaInfo> {
   return requestJson<MediaInfo>(`/api/media/${encodeURIComponent(id)}`)
 }
 
-export function submitAnalysis(payload: AnalysisRequest): Promise<JobTicket> {
+export function submitAnalysis(payload: AnalysisRequest, operationId?: string): Promise<JobTicket> {
   return requestJson<JobTicket>('/api/analyses', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(operationId ? { 'X-Operation-Id': operationId } : {}) },
     body: JSON.stringify(payload),
   })
 }
@@ -187,10 +189,10 @@ export async function generatePreview(
   }
 }
 
-export function submitExport(payload: ExportRequest): Promise<JobTicket> {
+export function submitExport(payload: ExportRequest, operationId?: string): Promise<JobTicket> {
   return requestJson<JobTicket>('/api/exports', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(operationId ? { 'X-Operation-Id': operationId } : {}) },
     body: JSON.stringify(payload),
   })
 }

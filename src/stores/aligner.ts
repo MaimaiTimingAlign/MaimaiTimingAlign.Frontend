@@ -26,6 +26,7 @@ const PREVIEW_CONTEXT_US = 2_000_000
 const MAX_PREVIEW_DURATION_US = 30_000_000
 
 export const useAlignerStore = defineStore('aligner', () => {
+  const operationId = crypto.randomUUID()
   // --- Media ---
   const videoMedia = ref<MediaInfo | null>(null)
   const videoUploading = ref(false)
@@ -281,6 +282,7 @@ export const useAlignerStore = defineStore('aligner', () => {
           videoUploadProgress.value = pct
         },
         controller.signal,
+        operationId,
       )
       if (info.videoIndex === null) {
         videoError.value = '该文件不包含可解码的视频流（封面图片不算视频流），请上传手元录像。'
@@ -320,6 +322,7 @@ export const useAlignerStore = defineStore('aligner', () => {
           sourceUploadProgress.value = pct
         },
         controller.signal,
+        operationId,
       )
       sourceMedia.value = info
       sourceRangeStartUs.value = 0
@@ -376,7 +379,7 @@ export const useAlignerStore = defineStore('aligner', () => {
           endUs: sourceRangeEndUs.value,
         },
         algorithm: algorithm.value,
-      })
+      }, operationId)
 
       analysisJob.value = {
         id: ticket.id,
@@ -581,7 +584,7 @@ export const useAlignerStore = defineStore('aligner', () => {
       const ticket = await submitExport({
         mix: currentMix.value,
         confirmed: true,
-      })
+      }, operationId)
 
       exportJob.value = {
         id: ticket.id,

@@ -51,7 +51,7 @@ const canSubmit = computed(
 
     <!-- Action buttons -->
     <div class="mt-3 flex items-center gap-2">
-      <button type="button"
+      <button type="button" :disabled="!canSubmit"
         class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
         @click="store.startExport()">
         <Loader2 v-if="isRunning" class="h-4 w-4 animate-spin" />
