@@ -47,6 +47,7 @@ const algorithmLabels = computed(() =>
   props.candidate.algorithms.map((a) => {
     if (a === 'fingerprint') return '峰值指纹'
     if (a === 'bands') return '分频带'
+    if (a === 'rhythm') return '按键节奏'
     return a
   }),
 )
@@ -66,8 +67,8 @@ function segWidth(seg: Interval): number {
 
 <template>
   <button type="button" class="w-full rounded-xl border p-3 text-left transition" :class="selected
-      ? 'border-emerald-500 bg-emerald-50/60 shadow-[0_0_0_1px_rgba(16,185,129,0.2)]'
-      : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50'
+    ? 'border-emerald-500 bg-emerald-50/60 shadow-[0_0_0_1px_rgba(16,185,129,0.2)]'
+    : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50'
     " @click="emit('select')">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -78,7 +79,7 @@ function segWidth(seg: Interval): number {
         </span>
         <div>
           <div class="text-sm font-semibold tabular-nums text-slate-900">
-            {{ formatUs(candidate.videoStartUs) }}
+            {{ formatUs(Math.max(0, candidate.videoStartUs)) }}
           </div>
           <div class="text-[11px] text-slate-500 tabular-nums">
             排序分 {{ candidate.score.toFixed(2) }}
@@ -99,7 +100,7 @@ function segWidth(seg: Interval): number {
         <span>音源匹配情况</span>
         <span class="tabular-nums text-slate-700">
           {{ coveragePct }}% ({{ formatUs(candidate.matchedUs, false) }} / {{ formatUs(candidate.sourceDurationUs,
-          false) }})
+            false) }})
         </span>
       </div>
       <div class="relative h-2 w-full overflow-hidden rounded-full bg-slate-200">
@@ -112,10 +113,10 @@ function segWidth(seg: Interval): number {
     <!-- Diagnostics & tags -->
     <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
       <span class="rounded border px-1.5 py-0.5" :class="candidate.tailMatched
-          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-          : 'border-slate-200 bg-white text-slate-500'
+        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+        : 'border-slate-200 bg-white text-slate-500'
         ">
-        {{ candidate.tailMatched ? '曲尾有证据' : '曲尾无证据' }}
+        {{ candidate.tailMatched ? '结尾有匹配' : '结尾无匹配' }}
       </span>
 
       <span class="rounded border border-slate-200 bg-white px-1.5 py-0.5 tabular-nums text-slate-600">
@@ -128,6 +129,9 @@ function segWidth(seg: Interval): number {
       </span>
     </div>
 
+    <p v-if="candidate.videoStartUs < 0" class="mt-2 text-xs text-slate-600">
+      录像从音源中途开始，跳过选区开头 {{ formatUs(-candidate.videoStartUs) }}。
+    </p>
     <div v-if="!candidate.fitsVideo"
       class="mt-2 flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-700">
       <AlertTriangle class="h-3.5 w-3.5 shrink-0 text-rose-500" />

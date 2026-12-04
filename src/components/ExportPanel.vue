@@ -35,10 +35,10 @@ const canSubmit = computed(
           {{ formatUs(store.insertionInterval.startUs) }} – {{ formatUs(store.insertionInterval.endUs) }}
         </span>
       </div>
-      <div v-if="store.resolvedSourceRange" class="flex justify-between gap-2">
-        <span class="text-slate-500">使用的音源片段 (选区)</span>
+      <div v-if="store.audibleSourceRange" class="flex justify-between gap-2">
+        <span class="text-slate-500">实际使用的音源片段</span>
         <span class="tabular-nums font-medium text-slate-800">
-          {{ formatUs(store.resolvedSourceRange.startUs) }} – {{ formatUs(store.resolvedSourceRange.endUs) }}
+          {{ formatUs(store.audibleSourceRange.startUs) }} – {{ formatUs(store.audibleSourceRange.endUs) }}
         </span>
       </div>
       <div class="flex justify-between gap-2">

@@ -154,12 +154,17 @@ export const useAlignerStore = defineStore('aligner', () => {
     return baseVideoStartUs.value + offsetDeltaUs.value
   })
 
+  const audibleSourceRange = computed<Interval | null>(() => {
+    const source = resolvedSourceRange.value
+    if (!source || effectiveVideoStartUs.value === null) return null
+    const skippedUs = Math.min(source.durationUs, Math.max(0, -effectiveVideoStartUs.value))
+    return { startUs: source.startUs + skippedUs, endUs: source.endUs, durationUs: source.durationUs - skippedUs }
+  })
+
   const insertionInterval = computed<Interval | null>(() => {
-    if (effectiveVideoStartUs.value === null || !resolvedSourceRange.value) {
-      return null
-    }
-    const startUs = effectiveVideoStartUs.value
-    const durationUs = resolvedSourceRange.value.durationUs
+    if (effectiveVideoStartUs.value === null || !audibleSourceRange.value) return null
+    const startUs = Math.max(0, effectiveVideoStartUs.value)
+    const durationUs = audibleSourceRange.value.durationUs
     return {
       startUs,
       endUs: startUs + durationUs,
@@ -170,7 +175,7 @@ export const useAlignerStore = defineStore('aligner', () => {
   const fitsVideo = computed(() => {
     if (!videoMedia.value || !insertionInterval.value) return false
     return (
-      insertionInterval.value.startUs >= 0 &&
+      insertionInterval.value.durationUs > 0 &&
       insertionInterval.value.endUs <= videoMedia.value.durationUs
     )
   })
@@ -449,13 +454,10 @@ export const useAlignerStore = defineStore('aligner', () => {
   }
 
   function enableManualMode(startUs?: number) {
+    const aligned = startUs ?? effectiveVideoStartUs.value ?? manualVideoStartUs.value
     manualMode.value = true
-    if (startUs !== undefined && videoMedia.value) {
-      manualVideoStartUs.value = clampUs(startUs, 0, videoMedia.value.durationUs)
-    } else if (selectedCandidate.value) {
-      manualVideoStartUs.value = selectedCandidate.value.videoStartUs + offsetDeltaUs.value
-    }
-    offsetDeltaUs.value = 0
+    manualVideoStartUs.value = clampUs(aligned, 0, videoMedia.value?.durationUs ?? 0)
+    offsetDeltaUs.value = Math.min(0, aligned)
     markMixChanged()
   }
 
@@ -687,6 +689,7 @@ export const useAlignerStore = defineStore('aligner', () => {
     // Computed
     resolvedVideoRange,
     resolvedSourceRange,
+    audibleSourceRange,
     videoRangeValid,
     sourceRangeValid,
     canAnalyze,

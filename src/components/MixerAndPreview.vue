@@ -122,9 +122,9 @@ function commitManualStart() {
           </div>
         </div>
         <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-          <div class="text-[11px] text-slate-500">音源选取范围 (音源时间轴)</div>
+          <div class="text-[11px] text-slate-500">实际使用的音源片段</div>
           <div class="mt-0.5 text-sm font-semibold tabular-nums text-slate-900">
-            {{ formatUs(store.resolvedSourceRange?.startUs) }} - {{ formatUs(store.resolvedSourceRange?.endUs) }}
+            {{ formatUs(store.audibleSourceRange?.startUs) }} - {{ formatUs(store.audibleSourceRange?.endUs) }}
           </div>
         </div>
       </div>

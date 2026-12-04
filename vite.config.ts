@@ -16,9 +16,10 @@ export default defineConfig({
     },
   },
   server: {
+    port: Number(process.env.MAIMAI_FRONTEND_PORT ?? 5173),
     proxy: {
       '/api': {
-        target: 'http://localhost:5236',
+        target: process.env.MAIMAI_BACKEND_URL ?? 'http://localhost:5236',
         changeOrigin: true,
       },
     },

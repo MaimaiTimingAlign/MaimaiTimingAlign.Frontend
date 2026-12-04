@@ -133,11 +133,7 @@ function seekSource(us: number) {
 function selectCandidateAndSeek(id: string) {
   store.selectCandidate(id)
   const cand = store.candidates.find((c: Candidate) => c.id === id)
-  if (cand && videoEl.value) {
-    stopPreviewPlayback()
-    videoEl.value.currentTime = usToSeconds(cand.videoStartUs)
-    videoPlayheadUs.value = cand.videoStartUs
-  }
+  if (cand) seekVideo(Math.max(0, cand.videoStartUs))
 }
 
 async function startPreviewPlayback() {
